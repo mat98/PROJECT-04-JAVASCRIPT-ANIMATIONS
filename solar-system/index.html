@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Solar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(ellipse at center, #1a1a2e 0%, #0a0a0f 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+
+        .sistema-solar {
+            position: relative;
+            width: 800px;
+            height: 800px;
+        }
+
+        /* Sol */
+        .sol {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #FDB813 0%, #FF8C00 100%);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow:
+                0 0 30px 10px rgba(255, 200, 50, 0.8),
+                0 0 60px 20px rgba(255, 150, 0, 0.5),
+                inset 0 0 20px rgba(255, 100, 0, 0.8);
+            z-index: 100;
+            animation: brilho-sol 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes brilho-sol {
+            from {
+                box-shadow:
+                    0 0 30px 10px rgba(255, 200, 50, 0.6),
+                    0 0 60px 20px rgba(255, 150, 0, 0.4),
+                    inset 0 0 20px rgba(255, 100, 0, 0.8);
+            }
+
+            to {
+                box-shadow:
+                    0 0 40px 15px rgba(255, 200, 50, 1),
+                    0 0 80px 30px rgba(255, 150, 0, 0.7),
+                    inset 0 0 20px rgba(255, 100, 0, 0.8);
+            }
+        }
+
+        /* Órbitas */
+        .orbita {
+            position: absolute;
+            border: 1px solid rgba(100, 100, 150, 0.3);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .orbita-mercurio {
+            width: 120px;
+            height: 120px;
+        }
+
+        .orbita-venus {
+            width: 160px;
+            height: 160px;
+        }
+
+        .orbita-terra {
+            width: 210px;
+            height: 210px;
+        }
+
+        .orbita-marte {
+            width: 260px;
+            height: 260px;
+        }
+
+        .orbita-jupiter {
+            width: 380px;
+            height: 380px;
+        }
+
+        .orbita-saturno {
+            width: 480px;
+            height: 480px;
+        }
+
+        .orbita-urano {
+            width: 580px;
+            height: 580px;
+        }
+
+        .orbita-netuno {
+            width: 680px;
+            height: 680px;
+        }
+
+        /* Planetas container */
+        .planeta-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Planetas */
+        .planeta {
+            position: absolute;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Mercúrio */
+        .mercurio-container {
+            width: 120px;
+            height: 120px;
+            animation: orbitar 4s linear infinite;
+        }
+
+        .mercurio {
+            width: 8px;
+            height: 8px;
+            background: #8C7853;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Vênus */
+        .venus-container {
+            width: 160px;
+            height: 160px;
+            animation: orbitar 6s linear infinite;
+        }
+
+        .venus {
+            width: 12px;
+            height: 12px;
+            background: #FFC649;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Terra */
+        .terra-container {
+            width: 210px;
+            height: 210px;
+            animation: orbitar 8s linear infinite;
+        }
+
+        .terra {
+            width: 13px;
+            height: 13px;
+            background: linear-gradient(135deg, #1E90FF 0%, #00CED1 50%, #228B22 100%);
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Marte */
+        .marte-container {
+            width: 260px;
+            height: 260px;
+            animation: orbitar 10s linear infinite;
+        }
+
+        .marte {
+            width: 10px;
+            height: 10px;
+            background: #CD5C5C;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Júpiter */
+        .jupiter-container {
+            width: 380px;
+            height: 380px;
+            animation: orbitar 20s linear infinite;
+        }
+
+        .jupiter {
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, #DAA520 0%, #CD853F 50%, #D2691E 100%);
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Saturno */
+        .saturno-container {
+            width: 480px;
+            height: 480px;
+            animation: orbitar 30s linear infinite;
+        }
+
+        .saturno {
+            width: 30px;
+            height: 30px;
+            background: #F4A460;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            position: relative;
+        }
+
+        .saturno::before {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(210, 180, 140, 0.6);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotateX(75deg);
+        }
+
+        /* Urano */
+        .urano-container {
+            width: 580px;
+            height: 580px;
+            animation: orbitar 45s linear infinite;
+        }
+
+        .urano {
+            width: 20px;
+            height: 20px;
+            background: #4FD0E7;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Netuno */
+        .netuno-container {
+            width: 680px;
+            height: 680px;
+            animation: orbitar 60s linear infinite;
+        }
+
+        .netuno {
+            width: 19px;
+            height: 19px;
+            background: #4169E1;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        @keyframes orbitar {
+            from {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+
+            to {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        /* Informações */
+        .info {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: #fff;
+            font-size: 14px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 15px;
+            border-radius: 10px;
+            z-index: 200;
+        }
+
+        .info h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #FDB813;
+        }
+
+        .info p {
+            margin: 5px 0;
+            line-height: 1.5;
+        }
+
+        .legenda {
+            display: flex;
+            align-items: center;
+            margin: 3px 0;
+        }
+
+        .cor-planeta {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            margin-right: 8px;
+            display: inline-block;
+        }
+
+        /* Estrelas de fundo */
+        .estrelas {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+
+        .estrela {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: piscar 3s ease-in-out infinite;
+        }
+
+        @keyframes piscar {
+
+            0%,
+            100% {
+                opacity: 0.3;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="estrelas" id="estrelas"></div>
+
+    <div class="info">
+        <h1>☀️ Sistema Solar</h1>
+        <p><strong>Simulação em tempo acelerado</strong></p>
+        <div style="margin-top: 10px;">
+            <div class="legenda">
+                <span class="cor-planeta" style="background: #FDB813;"></span>
+                <span>Sol</span>
+            </div>
+            <div class="legenda">
+                <span class="cor-planeta" style="background: #8C7853;"></span>
+                <span>Mercúrio</span>
+            </div>
+            <div class="legenda">
+                <span class="cor-planeta" style="background: #FFC649;"></span>
+                <span>Vênus</span>
+            </div>
+            <div class="legenda">
+                <span class="cor-planeta" style="background: #1E90FF;"></span>
+                <span>Terra</span>
+            </div>
+            <div class="legenda">
+                <span class="cor-planeta" style="background: #CD5C5C;"></span>
+                <span>Marte</span>
+            </div>
+            <div class="legenda">
+                <span class="cor-planeta" style="background: #DAA520;"></span>
+                <span>Júpiter</span>
+            </div>
+            <div class="legenda">
+                <span class="cor-planeta" style="background: #F4A460;"></span>
+                <span>Saturno</span>
+            </div>
+            <div class="legenda">
+                <span class="cor-planeta" style="background: #4FD0E7;"></span>
+                <span>Urano</span>
+            </div>
+            <div class="legenda">
+                <span class="cor-planeta" style="background: #4169E1;"></span>
+                <span>Netuno</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="sistema-solar">
+        <!-- Sol -->
+        <div class="sol"></div>
+
+        <!-- Órbitas -->
+        <div class="orbita orbita-mercurio"></div>
+        <div class="orbita orbita-venus"></div>
+        <div class="orbita orbita-terra"></div>
+        <div class="orbita orbita-marte"></div>
+        <div class="orbita orbita-jupiter"></div>
+        <div class="orbita orbita-saturno"></div>
+        <div class="orbita orbita-urano"></div>
+        <div class="orbita orbita-netuno"></div>
+
+        <!-- Planetas -->
+        <div class="planeta-container mercurio-container">
+            <div class="planeta mercurio"></div>
+        </div>
+        <div class="planeta-container venus-container">
+            <div class="planeta venus"></div>
+        </div>
+        <div class="planeta-container terra-container">
+            <div class="planeta terra"></div>
+        </div>
+        <div class="planeta-container marte-container">
+            <div class="planeta marte"></div>
+        </div>
+        <div class="planeta-container jupiter-container">
+            <div class="planeta jupiter"></div>
+        </div>
+        <div class="planeta-container saturno-container">
+            <div class="planeta saturno"></div>
+        </div>
+        <div class="planeta-container urano-container">
+            <div class="planeta urano"></div>
+        </div>
+        <div class="planeta-container netuno-container">
+            <div class="planeta netuno"></div>
+        </div>
+    </div>
+
+    <script>
+        // Criar estrelas de fundo
+        const estrelasContainer = document.getElementById('estrelas');
+        for (let i = 0; i < 880; i++) {
+            const estrela = document.createElement('div');
+            estrela.className = 'estrela';
+            estrela.style.width = Math.random() * 2 + 1 + 'px';
+            estrela.style.height = estrela.style.width;
+            estrela.style.left = Math.random() * 100 + '%';
+            estrela.style.top = Math.random() * 100 + '%';
+            estrela.style.animationDelay = Math.random() * 3 + 's';
+            estrelasContainer.appendChild(estrela);
+        }
+    </script>
+</body>
+
+</html>
