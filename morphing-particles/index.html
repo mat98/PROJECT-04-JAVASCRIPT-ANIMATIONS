@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morphing Particles - 3D Universe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="universe">
+        <div class="particle-container" id="particleContainer"></div>
+
+        <div class="info-panel">
+            <h1 class="title">Morphing Particles</h1>
+            <div class="controls">
+                <button class="btn" data-shape="sphere">Esfera</button>
+                <button class="btn" data-shape="cube">Cubo</button>
+                <button class="btn" data-shape="spiral">Espiral</button>
+                <button class="btn" data-shape="wave">Onda</button>
+                <button class="btn" data-shape="heart">Coração</button>
+                <button class="btn" data-shape="galaxy">Galáxia</button>
+                <button class="btn" data-shape="dna">DNA</button>
+                <button class="btn" data-shape="explosion">Explosão</button>
+            </div>
+            <div class="stats">
+                <span id="particleCount">Partículas: 0</span>
+                <span id="currentShape">Forma: Esfera</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
